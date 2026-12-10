@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5b80ef14f5bd8018acdacf6898c40c55.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8bc71f320c2c8776446d5b31fae1a3fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -748,7 +748,7 @@ Selected: 6 / 6</code></pre>
 <span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>overview <span class="ot">&lt;-</span> <span class="fu">wrap_plots</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(km_train), <span class="cf">function</span>(m)</span>
 <span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wrap_plots</span>(km_train[[m]]<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="fu">paste</span>(m, <span class="st">"- Training"</span>)),</span>
 <span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>             km_val[[m]]<span class="sc">$</span>plot   <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="fu">paste</span>(m, <span class="st">"- Validation"</span>)), <span class="at">ncol =</span> <span class="dv">2</span>)), <span class="at">ncol =</span> <span class="dv">1</span>)</span>
-<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="fu">show_pdf</span>(overview, <span class="st">"05_discrimination"</span>, <span class="st">"km_all_cutoffs_overview.pdf"</span>, <span class="dv">16</span>, <span class="dv">30</span>)</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="fu">show_pdf</span>(overview, <span class="st">"05_discrimination"</span>, <span class="st">"km_all_cutoffs_overview.pdf"</span>, <span class="dv">16</span>, <span class="dv">30</span>, <span class="at">show =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>heat_train <span class="ot">&lt;-</span> <span class="fu">surv_plot_features_heatmap</span>(train_task, <span class="at">prog =</span> prog, <span class="at">title =</span> <span class="st">"Training set"</span>,<span class="at">width =</span> <span class="dv">8</span>,</span>
 <span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">height =</span> <span class="dv">6</span>,</span>
 <span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">save_plot =</span> <span class="cn">TRUE</span>, <span class="at">file_name =</span> <span class="st">"risk_heatmap_train.pdf"</span>)</span>
@@ -839,13 +839,6 @@ Selected: 6 / 6</code></pre>
 <div>
 <figure class="figure">
 <p><img src="module4-advanced_files/figure-html/module4-advanced-08-12.png" class="img-fluid figure-img" style="width:100.0%" alt="Compare risk strata"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="module4-advanced_files/figure-html/module4-advanced-08-13.png" class="img-fluid figure-img" style="width:100.0%" alt="Compare risk strata"></p>
 </figure>
 </div>
 </div>
@@ -1399,7 +1392,7 @@ GLOBAL 10.03774  6 0.123
 <span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (m <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"beeswarm"</span>, <span class="st">"violin"</span>)) {</span>
 <span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_pdf</span>(<span class="fu">surv_plot_shap_beeswarm</span>(shap, <span class="at">top_n =</span> n_top, <span class="at">method =</span> m, <span class="at">title =</span> <span class="st">"Global SurvSHAP (validation set)"</span>),</span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>           <span class="st">"09_explainability"</span>, <span class="fu">paste0</span>(<span class="st">"shap_"</span>, m, <span class="st">".pdf"</span>), <span class="dv">9</span>, <span class="dv">6</span>)</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>           <span class="st">"09_explainability"</span>, <span class="fu">paste0</span>(<span class="st">"shap_"</span>, m, <span class="st">".pdf"</span>), <span class="dv">9</span>, <span class="dv">6</span>, <span class="at">show =</span> m <span class="sc">!=</span> <span class="st">"beeswarm"</span>)</span>
 <span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
@@ -1420,13 +1413,6 @@ GLOBAL 10.03774  6 0.123
 <div>
 <figure class="figure">
 <p><img src="module4-advanced_files/figure-html/module4-advanced-16-3.png" class="img-fluid figure-img" style="width:100.0%" alt="Explain validation predictions"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="module4-advanced_files/figure-html/module4-advanced-16-4.png" class="img-fluid figure-img" style="width:100.0%" alt="Explain validation predictions"></p>
 </figure>
 </div>
 </div>
@@ -2420,7 +2406,7 @@ GLOBAL 10.03774  6 0.123
 <span id="cb55-360"><a href="#cb55-360" aria-hidden="true" tabindex="-1"></a>overview <span class="ot">&lt;-</span> <span class="fu">wrap_plots</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(km_train), <span class="cf">function</span>(m)</span>
 <span id="cb55-361"><a href="#cb55-361" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wrap_plots</span>(km_train[[m]]<span class="sc">$</span>plot <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="fu">paste</span>(m, <span class="st">"- Training"</span>)),</span>
 <span id="cb55-362"><a href="#cb55-362" aria-hidden="true" tabindex="-1"></a>             km_val[[m]]<span class="sc">$</span>plot   <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="fu">paste</span>(m, <span class="st">"- Validation"</span>)), <span class="at">ncol =</span> <span class="dv">2</span>)), <span class="at">ncol =</span> <span class="dv">1</span>)</span>
-<span id="cb55-363"><a href="#cb55-363" aria-hidden="true" tabindex="-1"></a><span class="fu">show_pdf</span>(overview, <span class="st">"05_discrimination"</span>, <span class="st">"km_all_cutoffs_overview.pdf"</span>, <span class="dv">16</span>, <span class="dv">30</span>)</span>
+<span id="cb55-363"><a href="#cb55-363" aria-hidden="true" tabindex="-1"></a><span class="fu">show_pdf</span>(overview, <span class="st">"05_discrimination"</span>, <span class="st">"km_all_cutoffs_overview.pdf"</span>, <span class="dv">16</span>, <span class="dv">30</span>, <span class="at">show =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb55-364"><a href="#cb55-364" aria-hidden="true" tabindex="-1"></a>heat_train <span class="ot">&lt;-</span> <span class="fu">surv_plot_features_heatmap</span>(train_task, <span class="at">prog =</span> prog, <span class="at">title =</span> <span class="st">"Training set"</span>,<span class="at">width =</span> <span class="dv">8</span>,</span>
 <span id="cb55-365"><a href="#cb55-365" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">height =</span> <span class="dv">6</span>,</span>
 <span id="cb55-366"><a href="#cb55-366" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">save_plot =</span> <span class="cn">TRUE</span>, <span class="at">file_name =</span> <span class="st">"risk_heatmap_train.pdf"</span>)</span>
@@ -2669,7 +2655,7 @@ GLOBAL 10.03774  6 0.123
 <span id="cb55-609"><a href="#cb55-609" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb55-610"><a href="#cb55-610" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (m <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"beeswarm"</span>, <span class="st">"violin"</span>)) {</span>
 <span id="cb55-611"><a href="#cb55-611" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_pdf</span>(<span class="fu">surv_plot_shap_beeswarm</span>(shap, <span class="at">top_n =</span> n_top, <span class="at">method =</span> m, <span class="at">title =</span> <span class="st">"Global SurvSHAP (validation set)"</span>),</span>
-<span id="cb55-612"><a href="#cb55-612" aria-hidden="true" tabindex="-1"></a>           <span class="st">"09_explainability"</span>, <span class="fu">paste0</span>(<span class="st">"shap_"</span>, m, <span class="st">".pdf"</span>), <span class="dv">9</span>, <span class="dv">6</span>)</span>
+<span id="cb55-612"><a href="#cb55-612" aria-hidden="true" tabindex="-1"></a>           <span class="st">"09_explainability"</span>, <span class="fu">paste0</span>(<span class="st">"shap_"</span>, m, <span class="st">".pdf"</span>), <span class="dv">9</span>, <span class="dv">6</span>, <span class="at">show =</span> m <span class="sc">!=</span> <span class="st">"beeswarm"</span>)</span>
 <span id="cb55-613"><a href="#cb55-613" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb55-614"><a href="#cb55-614" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
 <span id="cb55-615"><a href="#cb55-615" aria-hidden="true" tabindex="-1"></a></span>
